@@ -112,7 +112,9 @@ def custom_keybindings(bindings, **kw):
 
         key = ${...}.get(key_name)
         if key:
-            return bindings.add(key)
+            if isinstance(key, str):
+                key = (key,)
+            return bindings.add(*key)
         return do_nothing
 
     @handler('fzf_history_binding')

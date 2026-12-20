@@ -19,8 +19,8 @@ Define the key-binding in your `.xonshrc`:
 ```python
 from xonsh.built_ins import XSH
 
-XSH.env['fzf_history_binding'] = "c-r"  # Ctrl+R
-XSH.env['fzf_ssh_binding'] = "c-s"  # Ctrl+S
-XSH.env['fzf_file_binding'] = "c-t"  # Ctrl+T
-XSH.env['fzf_dir_binding'] = "c-g"  # Ctrl+G
+XSH.env['fzf_history_binding'] = "c-r"       # Ctrl+R
+XSH.env['fzf_ssh_binding'] = ("c-x", "c-s")  # Ctrl+X, Ctrl+S
+XSH.env['fzf_file_binding'] = "c-t"          # Ctrl+T
+XSH.env['fzf_dir_binding'] = ("c-x", "c-d")  # Ctrl+X, Ctrl+D
 ```
