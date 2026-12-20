@@ -5,7 +5,6 @@ import shutil
 from xonsh.history.main import history_main
 from xonsh.completers.path import complete_path
 from prompt_toolkit.keys import Keys
-from collections.abc import Iterable
 
 __all__ = ()
 
@@ -114,9 +113,8 @@ def custom_keybindings(bindings, **kw):
         key = ${...}.get(key_name)
         if key:
             if isinstance(key, str):
-                return bindings.add(key)
-            elif isinstance(key, Iterable):
-                return bindings.add(*key)
+                key = (key,)
+            return bindings.add(*key)
         return do_nothing
 
     @handler('fzf_history_binding')
